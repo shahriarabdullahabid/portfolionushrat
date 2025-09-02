@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.dynamic-background {
+  background: linear-gradient(45deg, hsl(228, 80%, 10%), #001f3f, #002855, #00112b);
+  background-size: 400% 400%;
+  animation: gradientAnimation 5s ease infinite;
+}
+.background-image {
+  background: linear-gradient(45deg, rgba(0,31,63,0.8), rgba(0,40,85,0.8), rgba(0,17,43,0.8)), url('web2.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  animation: gradientAnimation 5s ease infinite;
+}
+.hero-text {
+  transition: transform 0.3s ease, color 0.3s ease;
+  font-family: 'Lora', serif;
+}
+p { font-family: 'Lora', serif; }
+.skills-section p,
+.skills-section ul li {
+  font-family: 'Lora', serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #d1d1d1;
+}
+.skills-section h3 {
+  font-family: 'Lora', serif;
+  font-size: 24px;
+  color: #facc15;
+  font-weight: bold;
+}
+.hero-text:hover {
+  transform: translateY(-10px);
+  color: #f39c12;
+}
+.progress-bar { transition: width 1.5s ease-in-out; }
+</style>
+</head>
+<body class="background-image text-white">
+
+<!-- Navbar -->
+<header class="flex items-center justify-between px-8 md:px-40 py-8 relative z-10 background-image">
+  <div class="flex items-center space-x-2">
+    <a href="index.html" class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-pink-600 text-4xl font-bold hover:scale-110" style="font-family: 'Dancing Script', cursive;">Nushrat</a>
+  </div>
+  <button id="menu-toggle" class="md:hidden text-white text-3xl"><i class="fas fa-bars"></i></button>
+  <nav id="menu" class="hidden md:flex space-x-8 text-lg">
+    <a href="index.html" class="hover:text-yellow-400">Home</a>
+    <a href="about.html" class="hover:text-yellow-400">About</a>
+    <a href="portfolio.html" class="hover:text-yellow-400">Portfolio</a>
+    <a href="services.html" class="hover:text-yellow-400">Services</a>
+  </nav>
+  <a href="contact.html" class="border border-white px-6 py-3 rounded-lg hover:bg-white hover:text-black hidden md:inline-block">Contact Me</a>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-gray-900 text-center py-6">
+  <a href="index.html" class="block py-2 hover:text-yellow-400">Home</a>
+  <a href="about.html" class="block py-2 hover:text-yellow-400">About</a>
+  <a href="portfolio.html" class="block py-2 hover:text-yellow-400">Portfolio</a>
+  <a href="services.html" class="block py-2 hover:text-yellow-400">Services</a>
+  <a href="contact.html" class="block border border-white mx-6 mt-4 py-3 rounded-lg hover:bg-white hover:text-black">Contact Me</a>
+</div>
+
+<script>
+document.getElementById('menu-toggle').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('hidden');
+});
+</script>
+
+<!-- Hero Section -->
+<section class="flex flex-col items-center justify-center text-center h-[80vh] px-20 background-image">
+  <h1 class="text-5xl md:text-7xl font-extrabold mb-6 hero-text">
+    Hi, I'm <span class="text-yellow-400">Nushrat Jahan</span><br>
+    <span class="text-purple-400" id="dynamic-text"></span> from Bangladesh
+  </h1>
+  <p class="text-lg md:text-xl mb-8">Expert development services by a passionate professional to meet your website needs.</p>
+  <div class="flex space-x-16">
+    <a href="contact.html" class="bg-purple-500 hover:bg-white text-white font-bold py-4 px-10 rounded-lg hover:text-purple-500">Let’s Connect</a>
+    <a href="portfolio.html" class="border border-white hover:bg-white hover:text-purple-500 font-bold py-4 px-10 rounded-lg">Check My Work</a>
+  </div>
+</section>
+
+<script>
+const roles=["UI/UX Designer","Front-End Developer","Back-End Developer","Full-Stack Developer"];
+let index=0,charIndex=0,currentText="",isDeleting=false;
+function typeEffect(){
+  const t=document.getElementById("dynamic-text");
+  if(!isDeleting && charIndex < roles[index].length){
+    currentText += roles[index].charAt(charIndex); charIndex++;
+  } else if(isDeleting && charIndex>0){
+    currentText=currentText.substring(0,charIndex-1); charIndex--;
+  }
+  t.innerHTML=currentText;
+  let e=isDeleting?100:150;
+  if(!isDeleting && charIndex===roles[index].length){ e=2000; isDeleting=true; }
+  else if(isDeleting && charIndex===0){ isDeleting=false; index=(index+1)%roles.length; e=500; }
+  setTimeout(typeEffect,e);
+}
+typeEffect();
+</script>
+
+<!-- About Section -->
+<section class="bg-center text-white py-16 px-20 dynamic-background">
+  <div class="max-w-screen-xl mx-auto">
+
+    <!-- Centered Title -->
+    <h2 class="text-4xl font-extrabold text-yellow-400 mb-12 text-center">About Me</h2>
+
+    <!-- Grid: Left Image, Right Description -->
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <!-- Left: Image -->
+      <div class="flex justify-center">
+        <img src="about.jpg" alt="Your Image" style="width:350px; height:500px; object-fit:cover;">
+      </div>
+
+      <!-- Right: Description -->
+      <div>
+        <p class="text-lg text-gray-300 mb-4 text-justify">
+          I'm a Software Developer specializing in Frontend Development with expertise in creating responsive, user-centric web applications. My core competencies include developing intuitive user interfaces and seamless user experiences, complemented by strong backend development capabilities that enable me to deliver comprehensive full-stack solutions. I am actively expanding my technical expertise in AI/ML to integrate intelligent features into modern web applications. My objective is to leverage cutting-edge technologies to build scalable, efficient software solutions that drive business value and enhance user engagement.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Education & Experience -->
+<section class="bg-cover bg-center text-white py-16 px-20 dynamic-background">
+<div class="max-w-screen-xl mx-auto grid md:grid-cols-2 gap-16">
+<div>
+  <h2 class="text-5xl font-extrabold text-yellow-400 mb-8">Education</h2>
+  <div class="mb-8">
+    <h3 class="text-xl font-bold text-yellow-400 mt-2">M.Sc. in Information and Communication Engineering</h3>
+    <p class="mt-2 text-justify">Bangladesh University of Professionals</p>
+    <p class="text-lg font-bold">August 2025 – Present</p>
+  </div>
+  <div class="mb-8">
+    <h3 class="text-xl font-bold text-yellow-400 mt-2">B.Sc. in Information and Communication Engineering</h3>
+    <p class="mt-2 text-justify">Bangladesh University of Professionals</p>
+    <p class="text-lg font-bold">2021 – August 2025</p>
+    <p>CGPA: 3.60 / 4.00 (till 4th year 1st semester)</p>
+  </div>
+  <div class="mb-8">
+    <h3 class="text-xl font-bold text-yellow-400 mt-2">HSC (Science)</h3>
+    <p class="mt-2 text-justify">Kushtia Government Girls’ College, Kushtia</p>
+    <p class="text-lg font-bold">2019</p>
+    <p>GPA: 4.83 / 5.00</p>
+  </div>
+  <div class="mb-8">
+    <h3 class="text-xl font-bold text-yellow-400 mt-2">SSC</h3>
+    <p class="mt-2 text-justify">Kalakakali Higher Secondary School, Kushtia</p>
+    <p class="text-lg font-bold">2017</p>
+    <p>GPA: 5.00 / 5.00</p>
+  </div>
+</div>
+<div>
+<h2 class="text-5xl font-extrabold text-yellow-400 mb-8">Experience</h2>
+<div class="mb-8">
+  <h3 class="text-xl font-bold text-yellow-400 mt-2">Web Developer Intern</h3>
+  <p class="font-semibold text-gray-200">Skoder Technologies</p>
+  <p class="text-gray-300 mt-1">December 2024 – January 2025</p>
+  <p class="mt-2 text-justify text-gray-300">Worked on front-end and back-end projects using Laravel, Tailwind CSS, and JavaScript. Contributed to creating responsive and user-friendly web applications, and collaborated with the development team on integrating backend functionalities.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Skills Section -->
+<section class="skills-section bg-center text-white py-16 px-20 dynamic-background">
+<div class="max-w-screen-xl mx-auto flex flex-col lg:flex-row items-start justify-between space-y-12 lg:space-y-0 lg:space-x-12">
+<div class="space-y-6 max-w-lg text-center md:text-left">
+<h3 class="text-3xl font-bold text-yellow-400 mb-4">Skills</h3>
+<p class="text-lg text-gray-300 mb-4 text-justify md:text-left">Expertise in full-stack web development, responsive design, and AI/ML technologies.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+<div><h4 class="text-yellow-300 font-semibold mb-2">Frontend</h4><ul class="space-y-2"><li>- HTML5</li><li>- CSS3</li><li>- JavaScript (ES6+)</li><li>- Bootstrap</li><li>- Tailwind CSS</li></ul></div>
+<div><h4 class="text-yellow-300 font-semibold mb-2">Backend & Others</h4><ul class="space-y-2"><li>- Laravel (PHP)</li><li>- MySQL</li><li>- Python</li><li>- AI/ML</li><li>- Git & GitHub</li></ul></div>
+</div>
+</div>
+<div class="max-w-lg w-full">
+<h3 class="text-3xl font-bold text-yellow-400 mb-4 text-center md:text-left">Skill Proficiency</h3>
+<div class="space-y-6">
+<div><p class="text-lg mb-2 text-center md:text-left">HTML</p><div class="w-full bg-gray-700 rounded-full relative"><div class="progress-bar bg-yellow-400 h-3 rounded-full" data-progress="95" style="width: 0%;"></div><span class="progress-text absolute right-2 top-[-1.5rem] text-yellow-400 font-bold text-lg">95%</span></div></div>
+<div><p class="text-lg mb-2 text-center md:text-left">CSS</p><div class="w-full bg-gray-700 rounded-full relative"><div class="progress-bar bg-yellow-400 h-3 rounded-full" data-progress="90" style="width: 0%;"></div><span class="progress-text absolute right-2 top-[-1.5rem] text-yellow-400 font-bold text-lg">90%</span></div></div>
+<div><p class="text-lg mb-2 text-center md:text-left">JavaScript</p><div class="w-full bg-gray-700 rounded-full relative"><div class="progress-bar bg-yellow-400 h-3 rounded-full" data-progress="85" style="width: 0%;"></div><span class="progress-text absolute right-2 top-[-1.5rem] text-yellow-400 font-bold text-lg">85%</span></div></div>
+<div><p class="text-lg mb-2 text-center md:text-left">Laravel</p><div class="w-full bg-gray-700 rounded-full relative"><div class="progress-bar bg-yellow-400 h-3 rounded-full" data-progress="80" style="width: 0%;"></div><span class="progress-text absolute right-2 top-[-1.5rem] text-yellow-400 font-bold text-lg">80%</span></div></div>
+<div><p class="text-lg mb-2 text-center md:text-left">Python</p><div class="w-full bg-gray-700 rounded-full relative"><div class="progress-bar bg-yellow-400 h-3 rounded-full" data-progress="75" style="width: 0%;"></div><span class="progress-text absolute right-2 top-[-1.5rem] text-yellow-400 font-bold text-lg">75%</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+function animateProgressBars() {
+  document.querySelectorAll('.progress-bar').forEach(bar => {
+    bar.style.width = bar.getAttribute('data-progress')+'%';
+  });
+}
+function isInViewport(el) {
+  const rect = el.getBoundingClientRect();
+  return rect.top < window.innerHeight && rect.bottom >= 0;
+}
+function handleScroll() {
+  const skills = document.querySelector('.skills-section');
+  if (isInViewport(skills) && !skills.classList.contains('animated')) {
+    skills.classList.add('animated');
+    animateProgressBars();
+  }
+}
+document.addEventListener('DOMContentLoaded', handleScroll);
+document.addEventListener('scroll', handleScroll);
+</script>
+
+<!-- Services Section -->
+<section class="bg-cover bg-center text-white py-16 px-40 dynamic-background">
+  <div class="max-w-screen-xl mx-auto">
+    <h2 class="text-4xl font-extrabold text-yellow-400 mb-12 text-center">My Services</h2>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-16">
+      <div class="flex items-start space-x-6">
+        <i class="fa-solid fa-code text-yellow-400 text-4xl"></i>
+        <div>
+          <h3 class="text-2xl font-bold text-yellow-400">Web Development</h3>
+          <p class="text-lg text-gray-300 mt-2 text-justify">
+            Building responsive and dynamic websites with modern technologies like HTML, CSS, JavaScript, and Laravel.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-start space-x-6">
+        <i class="fa-solid fa-paint-brush text-yellow-400 text-4xl"></i>
+        <div>
+          <h3 class="text-2xl font-bold text-yellow-400">UI/UX Design</h3>
+          <p class="text-lg text-gray-300 mt-2 text-justify">
+            Designing clean, modern, and user-friendly interfaces to improve user experience and engagement.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-start space-x-6">
+        <i class="fa-solid fa-mobile-screen text-yellow-400 text-4xl"></i>
+        <div>
+          <h3 class="text-2xl font-bold text-yellow-400">Responsive Design</h3>
+          <p class="text-lg text-gray-300 mt-2 text-justify">
+            Creating mobile-first and fully responsive layouts that look great on any device.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio Section -->
+
+
+<!-- Portfolio Items -->
+<section class="bg-cover bg-center text-white py-16 px-10 md:px-20 dynamic-background">
+  <div class="max-w-screen-lg mx-auto text-center">
+      
+      <!-- About Me Title -->
+      <h2 class="text-4xl font-extrabold text-yellow-400 mb-12 text-center">My Works</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+          
+      <!-- Example Portfolio Item -->
+          <div class="portfolio-item bg-[#150c3a] border border-gray-700 shadow-lg relative transition-transform hover:scale-105 p-6">
+              
+                  <div class="rounded-lg shadow-md w-full h-[350px] bg-white flex items-center justify-center overflow-hidden">
+  <img src="lungs.webp" alt="Project Image" 
+       class="max-w-full max-h-full object-contain">
+</div>
+              </a>
+              <div class="mt-4 text-left">
+                  <h3 class="text-2xl font-bold text-white">Lung Disease Classification</h3>
+<p class="text-sm uppercase text-gray-400 mt-1">Deep Learning / Medical Image Analysis</p>
+
+                  
+                  <div class="flex flex-wrap gap-2 mt-4">
+<span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">Python</span>
+    <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">Scikit-learn</span>
+    <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">TensorFlow</span>
+
+                  </div>
+
+                  <div class="flex flex-wrap gap-2 mt-3">
+    <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">Multi-class Classification</span>
+    <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">Random Predictions</span>
+    <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">Uploaded Image Prediction</span>
+    <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">LIME Explanations</span>
+</div>
+
+
+
+
+                  <div class="mt-4 text-left relative pb-8">
+                    <a href="https://github.com/NushratJahan6566/Lungs-Disease-Classification-" target="_blank" class="text-yellow-400 text-sm font-semibold absolute bottom-0 left-0 mt-4 hover:underline">
+                        View Details →
+                    </a>
+                  </div>
+              </div>
+          </div>
+
+
+
+          <!-- Example Portfolio Item -->
+          <div class="portfolio-item bg-[#150c3a] border border-gray-700 shadow-lg relative transition-transform hover:scale-105 p-6">
+              <a href="https://uniweb-two.vercel.app/" target="_blank">
+                  <div class="rounded-lg shadow-md w-full h-[350px] bg-white flex items-center justify-center overflow-hidden">
+  <img src="ju.png" alt="Project Image" 
+       class="max-w-full max-h-full object-contain">
+</div>
+              </a>
+              <div class="mt-4 text-left">
+                  <h3 class="text-2xl font-bold text-white">IBA-Jahangirnagar University Website</h3>
+                  <p class="text-sm uppercase text-gray-400 mt-1">Web Development(Frontend)</p>
+                  
+                  <div class="flex flex-wrap gap-2 mt-4">
+                      <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">HTML</span>
+<span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">CSS</span>
+<span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">JavaScript</span>
+<span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">Bootstrap</span>
+<span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">Tailwind CSS</span>
+
+                  </div>
+
+                  <div class="flex flex-wrap gap-2 mt-3">
+                      <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">Responsive Design</span>
+                      <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">Dynamic UI</span>
+                      <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">Interactive Navigation</span>
+                  </div>
+
+                  <div class="mt-4 text-left relative pb-8">
+                    <a href="https://github.com/NushratJahan6566/University-Website" target="_blank" class="text-yellow-400 text-sm font-semibold absolute bottom-0 left-0 mt-4 hover:underline">
+                        View Details →
+                    </a>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Example Portfolio Item -->
+          <div class="portfolio-item bg-[#150c3a] border border-gray-700 shadow-lg relative transition-transform hover:scale-105 p-6">
+                  <div class="rounded-lg shadow-md w-full h-[350px] bg-white flex items-center justify-center overflow-hidden">
+  <img src="travel.png" alt="Project Image" 
+       class="max-w-full max-h-full object-contain">
+</div>
+              </a>
+              <div class="mt-4 text-left">
+                  <h3 class="text-2xl font-bold text-white">Travel Blog & Booking Website</h3>
+<p class="text-sm uppercase text-gray-400 mt-1">Web Development(Full Stack)</p>
+
+                  
+                  <div class="flex flex-wrap gap-2 mt-4">
+    <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">HTML</span>
+    <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">CSS</span>
+    <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">JavaScript</span>
+    <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">MySQL</span>
+    <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">PHP</span>
+</div>
+
+
+                  <div class="flex flex-wrap gap-2 mt-3">
+                      <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">Dynamic UI</span>
+                      <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">Interactive Navigation</span>
+                  </div>
+
+                  <div class="mt-4 text-left relative pb-8">
+                    <a href="https://github.com/NushratJahan6566/Travel-Blog-Website" target="_blank" class="text-yellow-400 text-sm font-semibold absolute bottom-0 left-0 mt-4 hover:underline">
+                        View Details →
+                    </a>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Example Portfolio Item -->
+          <div class="portfolio-item bg-[#150c3a] border border-gray-700 shadow-lg relative transition-transform hover:scale-105 p-6">
+                  <div class="rounded-lg shadow-md w-full h-[350px] bg-white flex items-center justify-center overflow-hidden">
+  <img src="heart.jpg" alt="Project Image" 
+       class="max-w-full max-h-full object-contain">
+</div>
+              </a>
+              <div class="mt-4 text-left">
+                 <h3 class="text-2xl font-bold text-white">Disease Prediction WebAPP</h3>
+<p class="text-sm uppercase text-gray-400 mt-1">AI / Machine Learning / Health Tech</p>
+
+
+                  
+                 <div class="flex flex-wrap gap-2 mt-4">
+    <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">Python</span>
+    <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">Scikit-learn</span>
+    <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">TensorFlow</span>
+    <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">Streamlit</span>
+    <span class="bg-[#1e1448] px-3 py-1 rounded-full text-sm text-yellow-400 font-medium">Google Colab</span>
+</div>
+
+
+<div class="flex flex-wrap gap-2 mt-3">
+    <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">Accurate Prediction</span>
+    <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">User-Friendly Interface</span>
+    <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">Early Detection</span>
+    <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">Personalized Risk Assessment</span>
+    <span class="bg-gray-800 px-3 py-1 rounded-full text-sm text-gray-300">Efficient Screening</span>
+</div>
+
+
+                  <div class="mt-4 text-left relative pb-8">
+                    <a href="https://github.com/NushratJahan6566/Disease-Prediction-WebApp" target="_blank" class="text-yellow-400 text-sm font-semibold absolute bottom-0 left-0 mt-4 hover:underline">
+                        View Details →
+                    </a>
+                  </div>
+              </div>
+          </div>
+
+
+          <!-- Add More Portfolio Items Here -->
+
+      </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="bg-cover bg-center text-white py-16 px-8 md:px-40 dynamic-background">
+  <div class="max-w-screen-xl mx-auto flex flex-col md:flex-row items-center justify-between space-y-12 md:space-y-0">
+    
+    <!-- Social Media Links (Left Side) -->
+    <div class="space-y-6 max-w-xs text-center md:text-left">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-yellow-400 mb-8">Contact Me</h2>
+      
+      <div class="space-y-4">
+        <!-- Location -->
+        <div class="text-white hover:text-yellow-400 flex items-center justify-center md:justify-start" title="Location">
+          <i class="fas fa-map-marker-alt text-yellow-400 mr-2"></i> Mirpur, Dhaka, Bangladesh
+        </div>
+
+        <!-- Email -->
+        <div class="text-white hover:text-yellow-400 flex items-center justify-center md:justify-start" title="Email">
+          <i class="fas fa-envelope text-yellow-400 mr-2"></i> 
+          <a href="mailto:example@email.com" class="break-words">nushraat78@gmail.com</a>
+        </div>
+
+        <!-- Phone -->
+        <div class="text-white hover:text-yellow-400 flex items-center justify-center md:justify-start" title="Phone">
+          <i class="fas fa-phone-alt text-yellow-400 mr-2"></i> +8801741266178
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form (Right Side) -->
+    <div class="max-w-lg w-full">
+
+      <!-- Success message (static example) -->
+      <div id="success-message" class="bg-green-500 text-white p-4 rounded-lg mb-6" style="display:none;">
+        Your message has been sent successfully!
+      </div>
+
+      <form action="#" method="POST" class="space-y-6">
+        <div>
+          <label for="name" class="text-lg block">Your Name</label>
+          <input type="text" id="name" name="name" class="w-full p-4 mt-2 rounded-lg bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400" placeholder="Enter your name" required>
+        </div>
+
+        <div>
+          <label for="email" class="text-lg block">Your Email</label>
+          <input type="email" id="email" name="email" class="w-full p-4 mt-2 rounded-lg bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400" placeholder="Enter your email" required>
+        </div>
+
+        <div>
+          <label for="message" class="text-lg block">Your Message</label>
+          <textarea id="message" name="message" rows="4" class="w-full p-4 mt-2 rounded-lg bg-gray-800 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400" placeholder="Enter your message" required></textarea>
+        </div>
+
+        <button type="submit" class="bg-purple-500 hover:bg-white text-white font-bold py-4 px-10 rounded-lg hover:text-purple-500 w-full transition duration-300 ease-in-out">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+  // Select the form and success message
+  const contactForm = document.querySelector('form');
+  const successMessage = document.getElementById('success-message');
+
+  // Handle form submission
+  contactForm.addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent default form submission
+
+    // Show success message
+    successMessage.style.display = 'block';
+
+    // Optional: Clear form fields
+    contactForm.reset();
+  });
+
+  // Hide success message when clicking anywhere outside it
+  document.addEventListener('click', function(event) {
+    if (successMessage.style.display === 'block' && !successMessage.contains(event.target) && !contactForm.contains(event.target)) {
+      successMessage.style.display = 'none';
+    }
+  });
+</script>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-white py-10 dynamic-background">
+  <div class="max-w-screen-xl mx-auto flex justify-between items-center">
+    <div class="flex flex-col items-start">
+      <p class="text-lg text-gray-300">Reach out & Connect</p>
+      <p class="text-sm text-gray-400 mt-2">Let's connect on social platforms!</p>
+      <div class="space-x-6 mt-4">
+        <a href="https://www.facebook.com/rubaiyatfardin.nusrat" class="text-white hover:text-yellow-400"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://github.com/NushratJahan6566" class="text-white hover:text-yellow-400"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+    <div class="text-center">
+      <p class="text-lg text-gray-300">Copyright &copy; Nushrat Jahan Chadni</p>
+    </div>
+    <div>
+      <a href="#top" class="bg-yellow-400 text-gray-800 px-6 py-2 rounded-full text-sm font-semibold hover:bg-yellow-500 transition duration-300 ease-in-out">Back to Top</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
